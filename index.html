@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity ile 3D Oyun Tasarımı</title>
+    <style>
+        /* TEMEL RENKLER VE YAPI */
+        :root {
+            --dark-blue: #0b1c2c;
+            --orange: #e56a17;
+            --light-bg: #f4f6f8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: #333;
+        }
+
+        /* Tüm içerikleri ortalayan ve çok açılmasını engelleyen ana taşıyıcı */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 1. HERO (EN ÜST) ALANI - BOŞLUK DÜZELTİLDİ */
+        .hero-wrapper {
+            background-color: var(--dark-blue);
+            border-bottom: 8px solid var(--orange);
+            margin-bottom: 30px;
+        }
+
+        .hero-inner {
+            display: flex;
+            align-items: stretch;
+            /* Container genişliğini alması için */
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5em;
+            margin: 0;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .hero-text h1 span {
+            color: var(--orange);
+            display: block;
+        }
+
+        .hero-text p {
+            font-size: 1.2em;
+            margin-top: 15px;
+            color: #d1d8e0;
+        }
+
+        .hero-image-box {
+            flex: 2;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-box img {
+            width: 100%;
+            height: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 8px; /* Resme hafif yumuşak köşe eklendi */
+            box-shadow: -50px 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* 2. BEYAZ KART ALANLARI */
+        .white-section {
+            background: white;
+            border-top: 5px solid var(--orange);
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .section-title {
+            color: var(--dark-blue);
+            font-size: 1.8em;
+            margin: 0 0 40px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .step-card {
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 35px 20px 20px;
+            position: relative;
+        }
+
+        .step-card .number {
+            background: var(--orange);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: absolute;
+            top: -17px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid white;
+        }
+
+        .step-card img {
+            height: 90px;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+
+        .step-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--dark-blue);
+            font-size: 1.2em;
+        }
+
+        .step-card p {
+            font-size: 0.9em;
+            color: #666;
+            margin: 0;
+        }
+
+        /* 3. KOYU MAVİ PROJE ALANI */
+        .dark-section {
+            background: var(--dark-blue);
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border-top: 5px solid var(--orange);
+        }
+
+        .dark-section .section-title {
+            color: white;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid white;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px; 
+            object-fit: cover;
+            display: block;
+            background-color: #eee; 
+        }
+
+        .project-card h4 {
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+            color: var(--dark-blue);
+            font-size: 1.1em;
+        }
+
+        /* 4. KİMLER KATILMALI AVATARLARI */
+        .avatar-card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        
+        .avatar-card img {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+        }
+
+        /* 5. TEKNOLOJİ LOGOLARI */
+        .tech-logos {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tech-logos img {
+            height: 50px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        /* MOBİL UYUM */
+        @media (max-width: 768px) {
+            .hero-inner { flex-direction: column; text-align: center; }
+            .hero-text { padding: 40px 20px 20px; }
+            .hero-image-box { padding: 0 20px 40px; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-wrapper">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1>UNITY İLE <span>3D OYUN</span></h1>
+                <p>Kendi Dijital Evrenini İnşa Etmeye Hazır Mısın?</p>
+            </div>
+            <div class="hero-image-box">
+                <img src="media/resim1.png" alt="Unity Arayüzü">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="white-section">
+            <h2 class="section-title">Bu Derste Ne Yapıyoruz?</h2>
+            <div class="grid-3">
+                <div class="step-card">
+                    <div class="number">1</div>
+                    <img src="media/resim2.png" alt="Oyun Evreni">
+                    <h3>Oyun Evreni İnşası</h3>
+                    <p>Boş bir sahneyi, terrain editörleri ve atmosfer efektleriyle yaşayan bir 3D dünyaya dönüştürüyoruz.</p>
+                </div>
+                <div class="step-card">
+                    <div class="number">2</div>
+                    <img src="media/resim3.png" alt="Karakter ve Animasyon">
+                    <h3>Karakter ve Animasyon</h3>
+                    <p>Modelleri içe aktarma, karakter kodlama (C#) ve animasyon sistemlerini kullanarak karakterine hayat veriyoruz.</p>
+                </div>
+                <div class="step-card">
+                    <div class="number">3</div>
+                    <img src="media/resim4.png" alt="Gerçekçi Fizik">
+                    <h3>Gerçekçi Fizik</h3>
+                    <p>Fizik motorunu (Rigidbody, Colliders) kullanarak objelerin çarpışmasını ve gerçekçi mekanikleri kurguluyoruz.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dark-section">
+            <h2 class="section-title">Geliştireceğimiz Projeler</h2>
+            <div class="grid-3">
+                <div class="project-card">
+                    <img src="media/resim5.png" alt="3D Toplama Oyunu">
+                    <h4>3D Toplama Oyunu</h4>
+                </div>
+                <div class="project-card">
+                    <img src="media/resim6.png" alt="Labirent Kaçış">
+                    <h4>Labirent Kaçış</h4>
+                </div>
+                <div class="project-card">
+                    <img src="media/resim7.png" alt="Envanter Sistemi">
+                    <h4>Envanter Sistemi</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="white-section">
+            <h2 class="section-title">Kimler Katılmalı?</h2>
+            <div class="grid-3">
+                <div class="step-card avatar-card">
+                    <img src="media/resim8.png" alt="Gençler">
+                    <h3>Gençler (15-22)</h3>
+                    <p>Oyun oynamayı sevin, "Ben daha iyisini yaparım" diyenler.</p>
+                </div>
+                <div class="step-card avatar-card">
+                    <img src="media/resim9.png" alt="Kodlama Meraklıları">
+                    <h3>Kodlama Meraklıları</h3>
+                    <p>Yazılım dünyasına görsel projelerle girmek isteyenler.</p>
+                </div>
+                <div class="step-card avatar-card">
+                    <img src="media/resim10.png" alt="Girişimci Adayları">
+                    <h3>Girişimci Adayları</h3>
+                    <p>Kendi oyununu geliştirip yayınlama hayali kuranlar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dark-section" style="margin-bottom: 0;">
+            <h2 class="section-title">Kullanılan Teknolojiler</h2>
+            <div class="tech-logos">
+                <img src="media/resim11.png" alt="Unity Logo">
+                <img src="media/resim12.png" alt="C# Logo">
+                <img src="media/resim13.png" alt="Visual Studio Logo">
+                <img src="media/resim14.png" alt="Blender Logo">
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
